@@ -3,6 +3,7 @@ package ua.edu.ucu.apps.orders;
 import ua.edu.ucu.apps.orders.delivery.DhlDeliveryStrategy;
 import ua.edu.ucu.apps.orders.mail.Client;
 import ua.edu.ucu.apps.orders.mail.EmailOrderNotifier;
+import ua.edu.ucu.apps.orders.mail.LoggingOrderObserver;
 import ua.edu.ucu.apps.orders.mail.MailBox;
 import ua.edu.ucu.apps.orders.mail.MailCode;
 import ua.edu.ucu.apps.orders.mail.MailInfo;
@@ -30,6 +31,7 @@ public final class Main {
         order.setPaymentStrategy(new CreditCardPaymentStrategy("4111 1111 1111 1111"));
         order.setDeliveryStrategy(new DhlDeliveryStrategy());
         order.subscribe(new EmailOrderNotifier(olena, sender));
+        order.subscribe(new LoggingOrderObserver());
         System.out.println("Order processed: " + order.processOrder() + ", " + order.getTrackingNote());
 
         MailBox box = new MailBox(new MailTemplates(), sender);
